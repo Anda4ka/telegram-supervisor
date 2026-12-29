@@ -179,6 +179,7 @@ markers = [
     "e2e: marks tests as end-to-end tests",
     "performance: marks tests as performance tests",
     "handlers: marks tests as handler tests",
+    "middleware: marks tests as middleware tests",
 ]
 
 [tool.coverage.run]
