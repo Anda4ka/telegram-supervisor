@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-labelledby="title desc">
+  <title id="title">telegram-supervisor</title>
+  <desc id="desc">A dark cover showing three linked nodes: moderator bot, assistant bot and userbot.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#101a29"/>
+      <stop offset="1" stop-color="#080d16"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#164842" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#164842" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="#b5d8ff" stroke-opacity=".095"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="878" height="278" rx="21"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#surface)" d="M0 0h880v280H0z"/>
+    <ellipse cx="690" cy="140" rx="260" ry="180" fill="url(#glow)"/>
+    <path fill="url(#grid)" d="M540 0h340v280H540z"/>
+    <path d="M44 58H836M44 228H836M540 58v170" fill="none" stroke="#a3b8d6" stroke-opacity=".19"/>
+    <g transform="translate(688 143)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" letter-spacing="1.5">
+      <circle r="66" fill="none" stroke="#abd4f5" stroke-opacity=".2" stroke-dasharray="2 6"/>
+      <path d="M0-52-86 40M0-52 86 40M-86 40H86" fill="none" stroke="#70e8bb" stroke-opacity=".55" stroke-width="1.4"/>
+      <circle cy="-52" r="17" fill="#102820" stroke="#76edc0" stroke-width="1.6"/>
+      <path d="m-7-56 5 4-5 4m9 0h7" fill="none" stroke="#a8ffdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-86" cy="40" r="13" fill="#0f1c2e" stroke="#7ba8f8" stroke-width="1.6"/>
+      <circle cx="86" cy="40" r="13" fill="#0f1c2e" stroke="#7ba8f8" stroke-width="1.6"/>
+      <circle cx="-86" cy="40" r="4" fill="#a8c4ff"/>
+      <circle cx="86" cy="40" r="4" fill="#83f7c8"/>
+      <text y="-76" fill="#b7c8dd" text-anchor="middle">ASSISTANT</text>
+      <text x="-86" y="70" fill="#b7c8dd" text-anchor="middle">MODERATOR</text>
+      <text x="86" y="70" fill="#b7c8dd" text-anchor="middle">USERBOT</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+      <circle cx="51" cy="34" r="4" fill="#ffb454"/>
+      <text x="65" y="39" fill="#b7c8dd" font-size="14" letter-spacing="2">STATUS / ALPHA</text>
+      <text x="836" y="39" fill="#b7c8dd" font-size="14" letter-spacing="2" text-anchor="end">ANDA4KA/TELEGRAM-SUPERVISOR</text>
+      <text x="44" y="104" fill="#83f7c8" font-size="18" font-weight="700" letter-spacing="3">TELEGRAM COMMUNITY PLATFORM</text>
+      <text x="44" y="200" fill="#d0deed" font-size="17">Moderation · Admin assistant · Post review</text>
+      <text x="44" y="256" fill="#b7c8dd" font-size="13" letter-spacing="2">PYTHON 3.12 · AIOGRAM · PYDANTICAI · POSTGRES + PGVECTOR</text>
+    </g>
+    <text x="40" y="164" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="52" font-weight="750" letter-spacing="-2">telegram-supervisor</text>
+  </g>
+  <rect x="1" y="1" width="878" height="278" rx="21" fill="none" stroke="#344458" stroke-width="2"/>
+</svg>
