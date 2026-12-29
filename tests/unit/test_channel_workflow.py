@@ -618,8 +618,9 @@ class TestFullPipeline:
             action_obj, _result, state = await app.arun(halt_after=["done"])
             assert state["result_message"] == "Post rejected."
 
+    @pytest.mark.parametrize("embedding_error", [None, RuntimeError("embedding unavailable")])
     async def test_pipeline_direct_publish_no_review_channel(
-        self, channel_no_review, agent_settings, mock_bot, mock_session_maker, sample_items
+        self, channel_no_review, agent_settings, mock_bot, mock_session_maker, sample_items, embedding_error
     ):
         """T3: Direct publish path (no review channel) goes straight to done."""
         from app.agent.channel.generator import GeneratedPost
@@ -629,6 +630,12 @@ class TestFullPipeline:
         mock_result = MagicMock()
         mock_result.scalars.return_value.all.return_value = []
         mock_session_maker._mock_session.execute = AsyncMock(return_value=mock_result)
+        agent_settings.embedding_model = "test-embedding-model"
+
+        def assign_post_id(post):
+            post.id = 123
+
+        mock_session_maker._mock_session.add.side_effect = assign_post_id
 
         with (
             patch("app.agent.channel.source_manager.get_active_sources", return_value=[]),
@@ -643,6 +650,9 @@ class TestFullPipeline:
             patch("app.agent.channel.generator.generate_post", return_value=mock_post),
             patch("app.agent.channel.feedback.get_feedback_summary", return_value=None),
             patch("app.agent.channel.publisher.publish_post", return_value=77),
+            patch(
+                "app.agent.channel.semantic_dedup.store_post_embedding", side_effect=embedding_error
+            ) as store_embedding,
         ):
             agent_settings.discovery_enabled = True
             app = create_pipeline_app(
@@ -656,3 +666,11 @@ class TestFullPipeline:
             action_obj, _result, state = await app.arun(halt_after=["await_review", "done"])
             assert action_obj.name == "done"
             assert "published_directly:77" in state["result_message"]
+            assert state["error"] is None
+            store_embedding.assert_awaited_once_with(
+                post_id=123,
+                text_for_embedding=mock_post.text,
+                api_key="test-key",
+                session_maker=mock_session_maker,
+                model=agent_settings.embedding_model,
+            )

@@ -532,6 +532,7 @@ async def generate_post(state: State) -> State:
         "channel_id",
         "channel",
         "config",
+        "api_key",
         "publish_bot",
         "review_bot",
         "session_maker",
@@ -551,6 +552,8 @@ async def send_for_review(state: State) -> State:
     publish_bot: Bot = state["publish_bot"]
     channel_id: int = state["channel_id"]
     channel: Channel = state["channel"]
+    api_key: str = state["api_key"]
+    config: ChannelAgentSettings = state["config"]
     session_maker: async_sessionmaker[AsyncSession] = state["session_maker"]
     relevant = state["relevant_items"]
 
@@ -559,8 +562,6 @@ async def send_for_review(state: State) -> State:
 
     if review_chat_id:
         try:
-            api_key: str = state["api_key"]
-            config: ChannelAgentSettings = state["config"]
             post_id = await _send_review(
                 bot=review_bot,
                 review_chat_id=review_chat_id,
@@ -619,6 +620,7 @@ async def send_for_review(state: State) -> State:
                             text_for_embedding=post.text[:300],
                             api_key=api_key,
                             session_maker=session_maker,
+                            model=config.embedding_model,
                         )
                     except Exception:
                         logger.debug("direct_publish_embedding_failed", exc_info=True)
