@@ -1,17 +1,36 @@
 """One-time Telethon auth script. Creates session file interactively."""
+
 import asyncio
+import os
+import re
+
+from dotenv import load_dotenv
 from telethon import TelegramClient
 
-API_ID = 31862157
-API_HASH = "ad2b6ad5e7e36ff4e91cc8b7feda09b3"
-SESSION_NAME = "moderator_userbot"
 
 async def main():
-    client = TelegramClient(SESSION_NAME, API_ID, API_HASH)
-    await client.start()
-    me = await client.get_me()
-    print(f"\nАвторизация успешна! Аккаунт: {me.first_name} (@{me.username})")
-    print(f"Файл сессии создан: {SESSION_NAME}.session")
-    await client.disconnect()
+    load_dotenv()
+    try:
+        api_id = int(os.getenv("TELETHON_API_ID", ""))
+    except ValueError:
+        api_id = 0
+    if api_id <= 0:
+        raise SystemExit("Set TELETHON_API_ID to a positive integer from https://my.telegram.org.")
 
-asyncio.run(main())
+    api_hash = os.getenv("TELETHON_API_HASH", "")
+    if not re.fullmatch(r"[0-9a-fA-F]{32}", api_hash):
+        raise SystemExit("Set TELETHON_API_HASH to the 32-character hexadecimal hash from https://my.telegram.org.")
+
+    session_name = os.getenv("TELETHON_SESSION_NAME") or "moderator_userbot"
+    client = TelegramClient(session_name, api_id, api_hash)
+    try:
+        await client.start()
+        me = await client.get_me()
+        print(f"\nАвторизация успешна! Аккаунт: {me.first_name} (@{me.username})")
+        print(f"Файл сессии создан: {session_name}.session")
+    finally:
+        await client.disconnect()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

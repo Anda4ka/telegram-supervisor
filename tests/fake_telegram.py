@@ -189,6 +189,7 @@ class FakeTelegramServer:
                     "can_edit_stories": True,
                     "can_delete_stories": True,
                     "can_manage_topics": True,
+                    "can_send_welcome_messages": False,
                     "is_anonymous": False,
                 }
             )
