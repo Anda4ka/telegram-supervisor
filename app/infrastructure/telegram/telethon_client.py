@@ -317,9 +317,7 @@ class TelethonClient:
         logger.info("Sending scheduled photo", chat_id=chat_id, schedule=str(schedule_date))
         client = self._client
         msg = await self._call(
-            lambda: client.send_file(
-                chat_id, photo, caption=caption, parse_mode=parse_mode, schedule=schedule_date
-            )
+            lambda: client.send_file(chat_id, photo, caption=caption, parse_mode=parse_mode, schedule=schedule_date)
         )
         return _msg_info(msg, chat_id, with_reply=False) if msg else None
 

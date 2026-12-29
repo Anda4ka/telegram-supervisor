@@ -549,13 +549,15 @@ async def cmd_calendar(message: Message) -> None:
 
     async with sm() as session:
         result = await session.execute(
-            select(ChannelPost.id, ChannelPost.title, ChannelPost.scheduled_at).where(
+            select(ChannelPost.id, ChannelPost.title, ChannelPost.scheduled_at)
+            .where(
                 ChannelPost.channel_id == channel_id,
                 ChannelPost.status == PostStatus.SCHEDULED,
                 ChannelPost.scheduled_at.is_not(None),
                 ChannelPost.scheduled_at >= now,
                 ChannelPost.scheduled_at < week_end,
-            ).order_by(ChannelPost.scheduled_at)
+            )
+            .order_by(ChannelPost.scheduled_at)
         )
         posts = result.all()
 
