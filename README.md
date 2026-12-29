@@ -345,6 +345,9 @@ uv run -m app.presentation.telegram
 
 ### Utility Scripts
 
+Before the first Telethon login, set `TELETHON_API_ID` and `TELETHON_API_HASH` from
+[my.telegram.org](https://my.telegram.org) in your local `.env` or process environment.
+
 ```bash
 uv run python auth_telethon.py        # First-time Telethon session auth
 uv run python list_channels.py        # List all accessible channels/groups

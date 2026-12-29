@@ -69,7 +69,9 @@ async def _create_post(
 
 @pytest.mark.unit
 class TestDailySlotReservation:
-    async def test_try_reserve_daily_slot_resets_stale_day(self, session_maker: async_sessionmaker[AsyncSession]) -> None:
+    async def test_try_reserve_daily_slot_resets_stale_day(
+        self, session_maker: async_sessionmaker[AsyncSession]
+    ) -> None:
         telegram_id = -1001234567001
         await _create_channel(
             session_maker,

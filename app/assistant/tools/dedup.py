@@ -261,7 +261,7 @@ def register_dedup_tools(agent: Agent[AssistantDeps, str]) -> None:
                 channel_id=str(channel_id),
                 temperature=0.3,
             )
-            return response or "Не удалось получить прогноз."
+            return response if isinstance(response, str) and response else "Не удалось получить прогноз."
 
         except Exception:
             logger.exception("predict_engagement_failed", channel_id=channel_id)

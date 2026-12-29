@@ -8,7 +8,10 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 import pytest_asyncio  # noqa: F401
+from app.assistant.agent import AssistantDeps
 from app.assistant.bot import _evict_conversations
+from app.assistant.tools.dedup import register_dedup_tools
+from pydantic_ai import Agent
 
 # ---------------------------------------------------------------------------
 # 1. Conversation eviction tests
@@ -93,6 +96,30 @@ class TestCreateAssistantAgent:
         agent = create_assistant_agent()
         tool_count = len(agent._function_toolset.tools)
         assert tool_count >= 30, f"Expected >= 30 tools, got {tool_count}: {list(agent._function_toolset.tools.keys())}"
+
+
+@pytest.mark.parametrize(
+    ("response", "expected"),
+    [
+        ("🟢 1 000 views", "🟢 1 000 views"),
+        (None, "Не удалось получить прогноз."),
+        ("", "Не удалось получить прогноз."),
+        ({"content": "unexpected message"}, "Не удалось получить прогноз."),
+    ],
+)
+async def test_predict_engagement_returns_only_text(mocker, response, expected):
+    agent = Agent(deps_type=AssistantDeps, output_type=str)
+    register_dedup_tools(agent)
+    predict = agent._function_toolset.tools["predict_engagement"].function
+    mocker.patch("app.assistant.tools.dedup._validate_channel_id", return_value=None)
+    mocker.patch(
+        "app.agent.channel.analytics.get_engagement_rate",
+        return_value={"total_posts": 5, "avg_views": 100, "avg_reactions": 2, "avg_engagement_rate": 2},
+    )
+    mocker.patch("app.agent.channel.analytics.get_hourly_performance", return_value=[])
+    mocker.patch("app.agent.channel.llm_client.openrouter_chat_completion", return_value=response)
+
+    assert await predict(MagicMock(), 42, "Test post") == expected
 
 
 # ---------------------------------------------------------------------------
